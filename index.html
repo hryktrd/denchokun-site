@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>デンチョウくん｜完全オフライン電帳法・確定申告サポート（Windows）</title>
+    <meta
+      name="description"
+      content="ネット送信ゼロ・買い切り型のWindows向け電子帳簿保存法＆確定申告アプリ『デンチョウくん』公式サポートページ。領収書PDFやレシート写真から日付・金額・取引先・インボイス番号を自動読取し、電帳法リネーム＆弥生/freee/マネーフォワード用CSVを作成します。"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #059669;
+        --accent-dark: #0f766e;
+        --accent-soft: #ecfdf5;
+        --border: #e2e8f0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+        line-height: 1.75;
+      }
+      a { color: var(--accent-dark); }
+      header {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .nav-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.9rem;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      nav a:hover { color: var(--accent-dark); }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 36px 20px 72px;
+      }
+      .hero {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px 32px;
+        text-align: center;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      }
+      .badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.55rem, 3vw, 2.15rem);
+        line-height: 1.35;
+      }
+      .hero p {
+        margin: 0 auto 24px;
+        max-width: 680px;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .btn-primary {
+        display: inline-block;
+        background: var(--accent);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 13px 26px;
+        border-radius: 12px;
+        font-size: 0.98rem;
+        box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+      }
+      .btn-primary:hover { background: #047857; }
+      .btn-sub {
+        display: inline-block;
+        background: #ffffff;
+        color: var(--text);
+        border: 1px solid #cbd5e1;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 13px 22px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+      }
+      .btn-sub:hover { background: #f8fafc; }
+      .trial-note {
+        margin-top: 14px;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .section {
+        margin-top: 44px;
+      }
+      .section h2 {
+        font-size: 1.3rem;
+        margin: 0 0 16px;
+        padding-left: 12px;
+        border-left: 4px solid var(--accent-dark);
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        color: var(--text);
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .shot-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .shot-card img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        display: block;
+      }
+      .shot-card figcaption {
+        margin-top: 10px;
+        font-size: 0.88rem;
+        color: var(--muted);
+        text-align: center;
+      }
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 18px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+      }
+      details p {
+        margin: 10px 0 2px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .support-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        font-size: 0.93rem;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="./">
+          <img src="./assets/app-icon.png" alt="デンチョウくん アイコン" />
+          <span>デンチョウくん</span>
+        </a>
+        <nav>
+          <a href="#features">特徴</a>
+          <a href="#howto">使い方</a>
+          <a href="#faq">よくある質問</a>
+          <a href="#support">サポート</a>
+          <a href="./privacy/">プライバシーポリシー</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">買い切り・月額課金なし・ネット送信ゼロ</span>
+        <h1>領収書を入れるだけ。<br />電帳法リネーム＆確定申告CSVをパソコン内だけで作成</h1>
+        <p>
+          顧問先や自社の大切な領収書・請求書（PDF・写真）をクラウドや外部AIへ一切送信せず、日付（和暦対応）・取引先・税込金額・インボイス登録番号を自動読み取り。電子帳簿保存法の整理と、弥生・freee・マネーフォワード用データの作成をまとめて終わらせるWindowsアプリです。
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn-primary"
+            href="https://apps.microsoft.com/detail/9NVTFDGMDVXZ?cid=official_site"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Microsoft Store で入手（無料試用あり）
+          </a>
+          <a class="btn-sub" href="./privacy/">プライバシーポリシーを見る</a>
+        </div>
+        <p class="trial-note">
+          ※無料試用版では、自動読み取り・内容確認を件数無制限でお試しいただけます（まとめて保存は1回3件まで／製品版で無制限）。
+        </p>
+      </section>
+
+      <section id="features" class="section">
+        <h2>デンチョウくんの3つの安心</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. ネット送信ゼロ・完全オフライン</h3>
+            <p>
+              インターネット接続権限すら要求しない設計です。領収書・請求書の画像や金額が外部サーバーや外部AIへ送信されることは一切ありません。
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. ITが苦手でも迷わない画面</h3>
+            <p>
+              専門用語を省いたやさしい日本語画面。元のファイルは残したまま安全にコピー保存し、同名ファイルがある場合も上書きせず自動で「_2」を付けます。
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. 弥生・freee・MFにまとめて対応</h3>
+            <p>
+              電帳法リネーム・Excelで文字化けしない索引簿・弥生インポート形式（freee・マネーフォワードからも取り込み可能）を1クリックで同時出力します。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="howto" class="section">
+        <h2>実際の画面イメージ</h2>
+        <div class="shots">
+          <figure class="shot-card">
+            <img
+              src="./assets/01_main_workspace.png"
+              alt="デンチョウくんのメイン確認画面"
+            />
+            <figcaption>
+              左に一覧・中央に書類プレビュー・右に自動読み取り結果を表示。和暦（令和）やインボイス番号（T+13桁）にも対応します。
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img
+              src="./assets/02_export_modal.png"
+              alt="デンチョウくんのまとめて保存画面"
+            />
+            <figcaption>
+              保存されるファイル名の例を確認しながら、年月別フォルダ整理・電帳法索引簿・会計ソフト取り込み用CSVをまとめて作成できます。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <h2>よくある質問（FAQ）</h2>
+        <div class="faq-list">
+          <details>
+            <summary>本当にインターネットへ領収書データが送信されませんか？</summary>
+            <p>
+              はい、一切送信されません。PDFのテキスト読み取りとWindows標準の日本語読み取り機能（Windows.Media.Ocr）のみを使用しており、インターネットを切った状態でもすべての機能が使えます。
+            </p>
+          </details>
+          <details>
+            <summary>無料試用版と製品版（買い切り）の違いは何ですか？</summary>
+            <p>
+              無料試用版では、お手元の領収書・請求書の自動読み取りと確認を件数無制限でお試しいただけます。「まとめて保存」機能のみ1回3件までの制限があり、製品版（買い切り）をご購入いただくと件数無制限で一括保存できます。
+            </p>
+          </details>
+          <details>
+            <summary>freee会計やマネーフォワード クラウドでも使えますか？</summary>
+            <p>
+              はい。出力される「会計ソフト取り込み用データ（弥生形式CSV）」は、弥生会計・やよいの青色申告だけでなく、freee会計・マネーフォワード クラウド会計の「弥生形式の仕訳インポート」機能からもそのまま取り込めます。
+            </p>
+          </details>
+          <details>
+            <summary>元の領収書ファイルが消えたり、上書きされたりしませんか？</summary>
+            <p>
+              初期設定は「元を残してコピー」になっていますので、元のフォルダにあるファイルはそのまま残ります。また保存先に同じ名前のファイルが既にある場合も、上書きせず末尾に「_2」等を付けて保存します。
+            </p>
+          </details>
+          <details>
+            <summary>動作環境を教えてください。</summary>
+            <p>
+              Windows 10（バージョン2004以降）または Windows 11（64bit）に対応しています。スキャンPDFや写真の自動読み取りにはWindows標準の日本語言語パックを使用します。
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section id="support" class="section">
+        <h2>サポート・お問い合わせ</h2>
+        <div class="support-box">
+          <p style="margin-top: 0;">
+            アプリの不具合のご報告、読み取り精度の改善リクエスト（「この領収書形式に対応してほしい」等）、ご質問は Microsoft Store のアプリページ、または GitHub Issues よりお気軽にご連絡ください。
+          </p>
+          <ul style="margin-bottom: 0; padding-left: 20px;">
+            <li>
+              Microsoft Store 製品ページ：
+              <a
+                href="https://apps.microsoft.com/detail/9NVTFDGMDVXZ?cid=official_site"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                デンチョウくん（Store ID: 9NVTFDGMDVXZ）
+              </a>
+            </li>
+            <li>
+              プライバシーポリシー：
+              <a href="./privacy/">プライバシーポリシー全文を確認する</a>
+            </li>
+          </ul>
+          <p style="margin-top: 14px; margin-bottom: 0; font-size: 0.82rem; color: #64748b;">
+            ※本アプリは電子帳簿保存法・確定申告の書類整理を補助するツールです。最終的な税務判断や法令要件の適用については、国税庁の最新ガイドラインまたは顧問税理士にご確認ください。
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 Hiroyuki Terada / デンチョウくん</span>
+        <span>
+          <a href="./privacy/" style="text-decoration: none;">プライバシーポリシー</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
