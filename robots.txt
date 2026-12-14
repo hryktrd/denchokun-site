@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hryktrd.github.io/denchokun-site/sitemap.xml
